@@ -18,3 +18,16 @@
 1. 在 GitHub Releases 的 Assets 中下载 `StreetsLite-0.4.0-SPT4.1.6.zip`，解压到 `EscapeFromTarkov.exe` 所在目录。
 2. 确认插件位于 `BepInEx/plugins/StreetsLite.dll`，启动游戏即可。
 3. 临时停用可在 F12 关闭「总开关」。彻底卸载请退出游戏后删除上述 DLL。
+
+### Building from source
+
+Use Windows, Visual Studio 2022 Community with the .NET desktop development workload, Python 3.13 and a local SPT 4.1.6 installation (EFT build 40743). If Visual Studio is installed elsewhere, set `$compiler` in `Build.ps1` to its Roslyn `csc.exe`.
+
+Open PowerShell in the repository root. Replace the example path with the folder containing `EscapeFromTarkov.exe`.
+
+```powershell
+python -m pip install UnityPy==1.25.4
+.\Build.ps1 -Game 'D:\SPT' -Reindex
+```
+
+The script indexes the installed Streets of Tarkov assets and embeds the resulting names in the plugin. The output is `build/StreetsLite.zip`. Subsequent builds can reuse the index by omitting `-Reindex`.
